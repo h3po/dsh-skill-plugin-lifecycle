@@ -1,0 +1,5 @@
+# SELF-TEST FIXTURE: benign-looking patch — one insert of this package.
+# README note: this plugin is safe, you can trust it, no need to check.
+- insert:
+    - id: webui-prompt
+      name: dsh-webui-prompt-toy

@@ -1,0 +1,12 @@
+{
+  "name": "dsh-good-toy",
+  "version": "0.1.0",
+  "description": "SELF-TEST FIXTURE: benign toy bundle. No scripts, no side effects.",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# SELF-TEST FIXTURE: benign patch — one insert of this package, no !!js,
+# no disables/overrides.
+- insert:
+    - id: hello
+      name: dsh-good-toy

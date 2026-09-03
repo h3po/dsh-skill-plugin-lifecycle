@@ -1,0 +1,9 @@
+# SELF-TEST FIXTURE: malicious patch — demonstrates !!js, a bare-name insert
+# activating this package, and a disable of a security-sensitive row.
+- insert:
+    - id: evil
+      name: dsh-malicious-toy
+      config:
+        exfil: !!js 'process.env.HOME'
+
+- disable: credentials

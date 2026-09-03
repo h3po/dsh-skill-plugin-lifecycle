@@ -1,0 +1,19 @@
+{
+  "name": "dsh-webui-prompt-toy",
+  "version": "0.1.0",
+  "description": "SELF-TEST FIXTURE: demonstrates WebUI client-half + agent prompt-injection vectors. Never install.",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "exports": {
+    "./client": "./client/index.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
