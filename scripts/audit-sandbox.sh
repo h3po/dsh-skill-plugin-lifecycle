@@ -100,7 +100,22 @@ bwrap_run() {
            --setenv AUDIT_HOOK_CHILD "${AUDIT_HOOK_CHILD:-log}"
            --setenv AUDIT_HOOK_NET "${AUDIT_HOOK_NET:-block}")
   fi
-  if [ "$NET" = "net" ]; then args+=(--share-net); fi
+  if [ "$NET" = "net" ]; then
+    args+=(--share-net)
+    # On systemd-resolved hosts /etc/resolv.conf is a symlink into /run, which
+    # this cage tmpfs-es — DNS then fails with EAI_AGAIN and 3.1 cannot
+    # download. bwrap refuses to mount over a symlink destination, so instead
+    # bind the real file onto its own resolved path under the cage's /run,
+    # letting the existing symlink resolve normally.
+    if [ -L /etc/resolv.conf ]; then
+      RESOLV_TARGET="$(readlink -f /etc/resolv.conf)"
+      case "$RESOLV_TARGET" in
+        /run/*|/tmp/*)
+          [ -r "$RESOLV_TARGET" ] && args+=(--ro-bind "$RESOLV_TARGET" "$RESOLV_TARGET")
+          ;;
+      esac
+    fi
+  fi
   "$BWRAP" "${args[@]}" "$@"
 }
 
