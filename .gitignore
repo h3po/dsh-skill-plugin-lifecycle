@@ -1,0 +1,3 @@
+# Runtime scratch of the audit pipeline (per-audit dirs, e.g. 2026-12-02-dsh-oh-my-claude).
+# Not skill source — audit records live in $DSH_HOME/audit (quarantine, reports, log).
+audits/
