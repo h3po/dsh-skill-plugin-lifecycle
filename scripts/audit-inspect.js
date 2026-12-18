@@ -83,7 +83,8 @@ for (const [k, v] of Object.entries(pkg.devDependencies ?? {})) out(`  devDep ${
 for (const [k, v] of Object.entries(pkg.peerDependencies ?? {})) out(`  peerDep ${k}@${v}`);
 
 // ---- patch file ---------------------------------------------------------------
-const PATCH = pkg.dsh?.bundle?.patch ?? "cordis.patch.yml";
+// dsh.bundle.patch may be a string or an array of patch layers
+for (const PATCH of [].concat(pkg.dsh?.bundle?.patch ?? "cordis.patch.yml")) {
 const patchPath = join(ROOT, PATCH);
 out("");
 if (existsSync(patchPath)) {
@@ -151,6 +152,7 @@ if (existsSync(patchPath)) {
 } else {
   out(`== patch ==`);
   out(`  (no patch file at ${PATCH}; package is not a dsh bundle unless dsh.bundle declares another path)`);
+}
 }
 
 // ---- file inventory ------------------------------------------------------------

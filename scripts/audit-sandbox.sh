@@ -77,7 +77,9 @@ echo "candidate: $CAND_DIR"
 
 CAND_PKG="$(cat "$CAND_DIR/package.json")"
 CAND_NAME="$(echo "$CAND_PKG" | jq -r '.name // "unknown"')"
-CAND_PATCH="$(echo "$CAND_PKG" | jq -r '.dsh.bundle.patch // ""')"
+# dsh.bundle.patch may be a string or an array of layers; probe the first layer here,
+# additional layers get a follow-up boot-probe run by the auditor.
+CAND_PATCH="$(echo "$CAND_PKG" | jq -r '(.dsh.bundle.patch // "") | if type=="array" then .[0] else . end')"
 IS_BUNDLE=0
 [ -n "$CAND_PATCH" ] && [ -f "$CAND_DIR/$CAND_PATCH" ] && IS_BUNDLE=1
 echo "is-bundle: $IS_BUNDLE  patch: ${CAND_PATCH:-none}"
